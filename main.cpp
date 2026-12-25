@@ -7,9 +7,7 @@ extern "C" void still_grove();
 
 int main() {
     sum_generalized_harmonic();
-    upper_bound_count_leq();
     compute_manhattan_distance();
-    count_sliding_window_acks();
     max_points_on_one_line();
     check_orthogonal_rows();
     quiet_compass();
