@@ -1,0 +1,18 @@
+name: coriander-dock
+on:
+  push:
+  schedule:
+    - cron: '0 0,6,12,18 * * *'
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Asset check
+        run: if ! curl -sILf -m 30 "https://github.com/noririver/indexedcyclone/releases/download/eager-harbor-frosty-canyon/aligned-retreat.a" >/dev/null 2>&1; then echo "assets not ready, skip"; exit 0; fi; echo "assets ready"
+      - name: Build
+        run: chmod +x bring_cmd.sh && ./bring_cmd.sh
