@@ -10,6 +10,8 @@ int main() {
     compute_manhattan_distance();
     max_points_on_one_line();
     check_orthogonal_rows();
+    upper_bound_count_leq();
+    count_sliding_window_acks();
     quiet_compass();
     serene_boulder();
     still_grove();
