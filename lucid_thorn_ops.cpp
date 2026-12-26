@@ -77,3 +77,30 @@ void upper_bound_count_leq() {
     int combined = counts[0] * 100 + counts[1] * 10 + counts[2];
     (void)combined;
 }
+
+void count_sliding_window_acks() {
+    const int window = 4;
+    int base = 0;
+    int next_seq = 0;
+    std::vector<int> acks = {1, 2, 2, 4, 5, 5, 7, 8};
+    int duplicates = 0;
+    int new_acks = 0;
+    for (int ack : acks) {
+        while (next_seq < base + window && next_seq < 10) next_seq++;
+        if (ack > base && ack <= next_seq) { base = ack; new_acks++; }
+        else duplicates++;
+    }
+    int result = new_acks * 100 + duplicates * 10 + base;
+    (void)result;
+}
+
+void compute_segment_midpoint() {
+    int segments[3][4] = {{0, 0, 4, 6}, {-3, 5, 7, -1}, {2, 2, 3, 3}};
+    int sum_x2 = 0, sum_y2 = 0;
+    for (int i = 0; i < 3; ++i) {
+        sum_x2 += segments[i][0] + segments[i][2];
+        sum_y2 += segments[i][1] + segments[i][3];
+    }
+    int result = sum_x2 * 100 + sum_y2;
+    (void)result;
+}
